@@ -70,3 +70,26 @@ See [ci/README.md](ci/README.md) for Node 24 lint/type checks, IAM tests,
 production builds and validation-only Jenkins/GitHub checks.
 [docs/ci.md](docs/ci.md) specifies required client-credentials and Master Data
 configuration. Publishing and deployment remain with the owning registry.
+
+## Branches, environments and promotion
+
+| Branch | Purpose | Deploys to |
+| --- | --- | --- |
+| `develop` | Integration branch. Every change is a pull request into `develop`. | New Dev |
+| `staging` | What runs on staging. Changes only through a promotion pull request. | staging |
+| `main` | Released code; release tags are cut here. | (release) |
+
+1. Branch from `develop` (`feat/...`, `fix/...`, `ci/...`, `docs/...`) and open the pull request against `develop`. Merge once the checks are green and the change is reviewed.
+2. The merge builds and delivers to New Dev automatically.
+3. **Promotion:** a maintainer opens one pull request `develop` → `staging` and merges it with a merge commit (no squash or rebase, so `staging` keeps the commits New Dev ran). The push to `staging` builds and delivers to staging. Staging builds are started only by that push, never by a branch scan.
+4. Never commit to `staging` directly. A fix goes into `develop` first and is promoted.
+5. Release: pull request `staging` → `main` after staging sign-off, then tag.
+
+Requested protection for `develop` and `staging` (set by an organisation admin): pull request required, checks green, no force push, no deletion. The default branch should be `develop`.
+
+**This repository**
+
+- Jenkins job: OAN Registries & Dashboard » oan_cropsown_dashboard (checks only)
+- `develop`: checks; the cropsown-regsitry develop build packages the UI image and deploys it to New Dev
+- `staging`: checks; the staging UI is the image pinned in oan-helm `environments/staging/values/cropsown-dashboard.yaml`. Promote together with cropsown-regsitry and repin that value to the image New Dev ran
+- Versions: built by the owning registry pipeline as `dashboard-api` / `dashboard-ui` with the registry's version (`<version>-develop.<build>`)
