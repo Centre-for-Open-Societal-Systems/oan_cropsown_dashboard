@@ -5,6 +5,12 @@ Existing IAM grant tests must pass along with lint, TypeScript, Next production
 build and the root Docker build. JUnit results are published even on failure.
 These checks do not establish live IAM, chart API or MDS acceptance.
 
+Promotion is checked by `ci/check_promotion.sh` in both GitHub Actions (job
+`promotion`) and Jenkins. Pull requests must go `develop` → `staging` → `main`.
+On `main`, the production gate requires main's git tree to be the tree of a
+`staging` commit and archives `reports/release.json`. Prod runs main's image,
+copied by digest from the image UAT ran, so main must never hold untested code.
+
 The owning registry's managed chart values MUST supply all of:
 
 | Setting | Required deployment behavior |
