@@ -177,8 +177,8 @@ export function DashboardShell({
         )}
       </div>
 
-      <main className="@container min-h-0 flex-1 overflow-y-auto p-3 md:p-4 xl:overflow-hidden">
-        <div id="dashboard-capture" className="h-full min-h-0">
+      <main className="@container flex min-h-0 flex-1 flex-col overflow-y-auto p-3 md:p-4">
+        <div id="dashboard-capture" className="flex flex-[1_0_auto] flex-col">
           {children(filters, onMapFilterChange)}
         </div>
       </main>
