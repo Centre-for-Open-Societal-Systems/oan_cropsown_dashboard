@@ -27,6 +27,9 @@ export const CHARTS = [
   "cropByStatus",
   "cropByLifecycleStage",
   "cropByRecordState",
+  "cropPlannedVsActual",
+  "cropProductivity",
+  "cropForecast",
 ] as const
 export type ChartId = (typeof CHARTS)[number]
 
